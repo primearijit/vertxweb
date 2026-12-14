@@ -113,8 +113,8 @@ export function FeaturesSection({
 
   return (
     <section
-      id="features"
-      className="bg-white dark:bg-[#090810] text-[#090810] dark:text-zinc-100 border-t border-zinc-200/80 dark:border-white/10 py-24 lg:py-32 transition-colors duration-200"
+      id="engineered-audio"
+      className="bg-white dark:bg-[#090810] text-[#090810] dark:text-zinc-100 border-t border-zinc-200/80 dark:border-white/10 py-24 lg:py-32 transition-colors duration-200 scroll-mt-16"
     >
       <div className="max-w-[1160px] mx-auto px-6">
         {/* Section Heading (matches Screenshot 4) */}
