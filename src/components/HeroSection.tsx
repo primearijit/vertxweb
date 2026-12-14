@@ -33,12 +33,20 @@ export function HeroSection({
   const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null);
   const [clickBurst, setClickBurst] = useState<{ x: number; y: number; id: number } | null>(null);
 
-  const handlePrimaryMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const latestAssets = profile.releases[0]?.assets ?? [];
+  const mainApkUrl =
+    latestAssets.find((a) => /\.apk$/i.test(a.name) && !/lite|tv/i.test(a.name))?.downloadUrl ||
+    'https://github.com/primearijit/VertX/releases/download/v1.7.0/Vertx-v1.7.0.apk';
+  const liteApkUrl =
+    latestAssets.find((a) => /\.apk$/i.test(a.name) && /lite/i.test(a.name))?.downloadUrl ||
+    'https://github.com/primearijit/VertX/releases/download/v1.7.0/Vertx-Lite-v1.7.0.apk';
+
+  const handlePrimaryMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setHoverPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const handlePrimaryPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+  const handlePrimaryPointerDown = (e: React.PointerEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const burst = { x: e.clientX - rect.left, y: e.clientY - rect.top, id: Date.now() };
     setHoverPos({ x: burst.x, y: burst.y });
@@ -85,9 +93,10 @@ export function HeroSection({
 
             {/* Primary CTA */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
-              <button
-                type="button"
-                onClick={onOpenReleases}
+              <a
+                href={mainApkUrl}
+                download
+                rel="noopener noreferrer"
                 onMouseMove={handlePrimaryMove}
                 onMouseLeave={() => setHoverPos(null)}
                 onPointerDown={handlePrimaryPointerDown}
@@ -124,16 +133,17 @@ export function HeroSection({
                 <span className="relative z-10">
                   Get {profile.appName} {profile.version}
                 </span>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={onOpenReleases}
+              <a
+                href={liteApkUrl}
+                download
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-white/45 hover:bg-white/65 active:scale-[0.99] border-[1.5px] border-[#090810]/70 text-[#090810] transition-all duration-150 px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#090810]"
               >
                 <CloudDownload className="w-3.5 h-3.5 text-[#090810]" />
                 <span>For Older devices</span>
-              </button>
+              </a>
             </div>
 
             {/* Secondary Clean Links */}
