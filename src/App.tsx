@@ -18,6 +18,7 @@ import { audioEngine } from './lib/audioEngine';
 import { VertXLogoMark } from './components/BrandMarks';
 import { HeroSection } from './components/HeroSection';
 import { InterfacePreviewSection } from './components/InterfacePreviewSection';
+import { AppFeaturesPageSection } from './components/AppFeaturesPageSection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { DynamicArtworkSection } from './components/DynamicArtworkSection';
 import { OriginSecurityFaqSection } from './components/OriginSecurityFaqSection';
@@ -288,6 +289,8 @@ export default function App() {
         />
 
         <InterfacePreviewSection />
+
+        <AppFeaturesPageSection />
 
         <FeaturesSection
           profile={profile}
